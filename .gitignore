@@ -1,0 +1,16 @@
+# catkin build
+build/
+devel/
+logs/
+
+# rosbag, 기타
+*.bag
+*.bag.active
+
+# vscode
+.vscode/
+.idea/
+
+# 기타 필요 없으면 추가
+*.pyc
+__pycache__/
