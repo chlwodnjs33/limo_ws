@@ -1,0 +1,31 @@
+<launch>
+  <param name="/use_sim_time" value="true"/>
+
+  <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen">
+    
+    <rosparam file="$(find my_limo_nav)/param/costmap_common_params.yaml" command="load" ns="global_costmap" />
+    <rosparam file="$(find my_limo_nav)/param/costmap_common_params.yaml" command="load" ns="local_costmap" />
+    <rosparam file="$(find my_limo_nav)/param/local_costmap_params.yaml" command="load" />
+    <rosparam file="$(find my_limo_nav)/param/global_costmap_params.yaml" command="load" />
+    <rosparam file="$(find my_limo_nav)/param/dwa_local_planner_params.yaml" command="load" />
+
+    <param name="base_local_planner" value="dwa_local_planner/DWAPlannerROS" />
+    <param name="base_global_planner" value="navfn/NavfnROS" />
+
+    <param name="planner_frequency" value="5.0" />
+    <param name="planner_patience" value="3.0" />
+
+    <param name="controller_frequency" value="20.0" />
+    <param name="controller_patience" value="15.0" />
+
+    <param name="NavfnROS/allow_unknown" value="true"/>
+    <param name="NavfnROS/default_tolerance" value="0.1"/>
+    
+    <param name="recovery_behavior_enabled" value="false" /> 
+    <param name="clearing_rotation_allowed" value="false" />
+
+    <remap from="cmd_vel" to="/cmd_vel"/>
+    <remap from="odom" to="/odom"/>
+    <remap from="scan" to="/limo/scan"/>
+  </node>
+</launch>

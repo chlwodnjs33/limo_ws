@@ -1,0 +1,8 @@
+prefix=/home/jaewoni/gazebo_ws/devel
+
+Name: limo_missions
+Description: Description of limo_missions
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 

@@ -1,0 +1,30 @@
+global_costmap:
+  global_frame: odom
+  robot_base_frame: base_link
+  
+  update_frequency: 5.0
+  publish_frequency: 2.0
+  static_map: false
+  rolling_window: true
+  
+  width: 50.0
+  height: 50.0
+  resolution: 0.05
+  transform_tolerance: 1.0
+
+  plugins:
+    - {name: obstacle_layer,          type: "costmap_2d::ObstacleLayer"}
+    - {name: inflation_layer,         type: "costmap_2d::InflationLayer"}
+    
+  # [핵심] 왼쪽 길을 원천 봉쇄하는 설정
+  inflation_layer:
+    enabled: true
+    
+    # [중요] 3.0 -> 0.5 (값을 확 낮춤)
+    # 장애물 근처의 위험도가 아주 멀리까지 퍼지게 합니다.
+    cost_scaling_factor: 3.0
+    
+    # [중요] 0.55 -> 1.5 (1.5미터!)
+    # 박스 주변 1.5m는 전부 '위험 지역'으로 칠해버립니다.
+    # 이렇게 하면 왼쪽 틈새는 아예 빨간색 덩어리로 합쳐져서 길 자체가 사라집니다.
+    inflation_radius: 0.4

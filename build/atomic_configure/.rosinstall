@@ -1,0 +1,2 @@
+- setup-file:
+    local-name: /home/jaewoni/gazebo_ws/devel/setup.sh

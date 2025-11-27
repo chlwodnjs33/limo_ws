@@ -1,0 +1,22 @@
+local_costmap:
+  global_frame: odom
+  robot_base_frame: base_link
+  
+  update_frequency: 20.0
+  publish_frequency: 20.0
+  static_map: false
+  rolling_window: true
+  width: 4.0
+  height: 4.0
+  resolution: 0.05
+  transform_tolerance: 0.5
+
+  plugins:
+    - {name: obstacle_layer,      type: "costmap_2d::ObstacleLayer"}
+    - {name: inflation_layer,     type: "costmap_2d::InflationLayer"}
+  
+  # [핵심] 로봇 엉덩이가 벽에 닿을락 말락 해도 멈추지 않게 함
+  inflation_layer:
+    enabled: true
+    cost_scaling_factor: 10.0
+    inflation_radius: 0.08  # 8cm (로봇 반경보다 작게 설정)

@@ -1,0 +1,8 @@
+prefix=/home/jaewoni/gazebo_ws/devel
+
+Name: my_limo_nav
+Description: Description of my_limo_nav
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 
